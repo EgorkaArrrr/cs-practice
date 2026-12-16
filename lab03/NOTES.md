@@ -8,3 +8,7 @@
 ## git log -S и git blame
 - git log -S "def" — ищет коммиты, где появлялось или исчезало слово "def"
 - git blame — показывает, кто и в каком коммите изменил каждую строку файла
+
+## git restore vs git restore --source
+- git restore — возвращает файл к состоянию последнего коммита
+- git restore --source=HEAD~2 — берёт файл из конкретного старого коммита
