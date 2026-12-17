@@ -9,7 +9,7 @@ def parse_record(line: str) -> dict:
         temp = float(temp)
     except ValueError:
         raise ValueError(f"Температура '{temp}' — не число")
-    return {"city": city, "temp": temp, "date": date}
+    return {"city": city, "temperature": temp, "date": date}
 
 
 def read_valid(lines: list[str]) -> list[dict]:
@@ -29,7 +29,7 @@ def average_by_city(records: list[dict]) -> dict:
     count = {}
     for r in records:
         city = r["city"]
-        total[city] = total.get(city, 0) + r["temp"]
+        total[city] = total.get(city, 0) + r["temperature"]
         count[city] = count.get(city, 0) + 1
     return {city: round(total[city] / count[city], 1) for city in total}
 
