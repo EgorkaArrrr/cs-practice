@@ -4,9 +4,11 @@ VALID_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
 def parse_event(line):
     line = line.strip()
     parts = line.split(" ", 2)
-    if len(parts) != 3:
+    if len(parts) < 2:
         raise ValueError("Некорректная строка")
-    time, level, message = parts
+    time = parts[0]
+    level = parts[1]
+    message = parts[2] if len(parts) == 3 else ""
     if level not in VALID_LEVELS:
         raise ValueError("Неизвестный уровень")
     return {"time": time, "level": level, "message": message}
