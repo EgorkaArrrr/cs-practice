@@ -24,3 +24,20 @@ def count_levels(lines):
         except ValueError:
             counts["BROKEN"] = counts.get("BROKEN", 0) + 1
     return counts
+
+
+def top_errors(lines, n):
+    error_counts = {}
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            event = parse_event(line)
+            if event["level"] == "ERROR":
+                msg = event["message"]
+                error_counts[msg] = error_counts.get(msg, 0) + 1
+        except ValueError:
+            continue
+    sorted_errors = sorted(error_counts.items(), key=lambda x: (-x[1], x[0]))
+    return [[msg, count] for msg, count in sorted_errors[:n]]
