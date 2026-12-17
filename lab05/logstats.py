@@ -8,9 +8,11 @@ def parse_event(line):
         raise ValueError("Некорректная строка")
     time = parts[0]
     level = parts[1]
-    message = parts[2] if len(parts) == 3 else ""
     if level not in VALID_LEVELS:
         raise ValueError("Неизвестный уровень")
+    if len(parts) < 3:
+        raise ValueError("Некорректная строка")
+    message = parts[2]
     return {"time": time, "level": level, "message": message}
 
 
