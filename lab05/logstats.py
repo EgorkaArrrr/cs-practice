@@ -41,3 +41,13 @@ def top_errors(lines, n):
             continue
     sorted_errors = sorted(error_counts.items(), key=lambda x: (-x[1], x[0]))
     return [[msg, count] for msg, count in sorted_errors[:n]]
+
+
+def format_report(counts, errors):
+    report = "Отчёт по журналу\n\n"
+    for level in sorted(counts):
+        report += f"{level}: {counts[level]}\n"
+    report += "\nЧастые ошибки:\n"
+    for msg, count in errors:
+        report += f"- {msg} — {count}\n"
+    return report
