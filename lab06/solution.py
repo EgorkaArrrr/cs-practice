@@ -13,23 +13,24 @@ def count_by_extension(paths):
 def deepest_path(paths):
     if not paths:
         return ""
-    best = paths[0]
-    best_count = best.count("/")
-    for p in paths[1:]:
-        c = p.count("/")
-        if c > best_count or (c == best_count and p < best):
+    best = sorted(paths)[0]
+    best_depth = best.count("/")
+    for p in paths:
+        d = p.count("/")
+        if d > best_depth:
             best = p
-            best_count = c
+            best_depth = d
+        elif d == best_depth and p < best:
+            best = p
     return best
 
 
 def human_size(n_bytes):
     units = ["Б", "КБ", "МБ", "ГБ", "ТБ"]
-    value = float(n_bytes)
-    for u in units:
-        if value < 1024 or u == "ТБ":
-            if u == "Б":
-                return f"{int(value)} {u}"
-            else:
-                return f"{value:.1f} {u}"
-        value /= 1024
+    size = float(n_bytes)
+    for unit in units:
+        if size < 1024 or unit == "ТБ":
+            if unit == "Б":
+                return f"{int(size)} Б"
+            return f"{size:.1f} {unit}"
+        size /= 1024
